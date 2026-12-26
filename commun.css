@@ -1,0 +1,14 @@
+/* Styles communs a l'accueil et a la boutique */
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: dark; --noir: #0b0a09; --ivoire: #f4ead9; --or: #dcb275; --gris: #ab9d86; --trait: #2f2921; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--noir); scroll-behavior: smooth; scroll-padding-top: 60px; }
+body { margin: 0; color: var(--ivoire); font: 400 1.0625rem/1.4 "Hanken Grotesk", system-ui, sans-serif; overflow-x: clip; }
+h1, h2 { margin: 0; font-family: "Bodoni Moda", Didot, serif; font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.875rem, 13.5vw, 7rem); line-height: .98; letter-spacing: -.02em; }
+h2 { font-size: clamp(2.375rem, 9vw, 4.25rem); line-height: 1.05; letter-spacing: -.01em; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }

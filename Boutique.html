@@ -1,466 +1,215 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-    <link rel="icon" href="img/ico.ico" type="image/x-icon">
-    <title>Menu - La boutique du café</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-image: url('img/bgg.png'); /* Définir l'image de fond */
-            background-size: cover; /* Couvrir toute la fenêtre d'affichage */
-            background-attachment: fixed; /* Image de fond fixe */
-            background-color: transparent; /* Couleur de fond transparente */
-        }
-
-        .header {
-            display: flex;
-            justify-content: center; /* Centrer horizontalement dans l'en-tête */
-            align-items: center; /* Centrer verticalement dans l'en-tête */
-            background-color: transparent;
-            padding: 10px;
-        }
-
-        .logo {
-            width: 60px;
-            height: 60px;
-            position: absolute;
-  top: 0;
-  left: 0;
-        }
-        .minilogo {
-            width: 20px;
-            height: 20px;
-            margin-left: 10px;
-            margin-right: 5px;
-        }
-
-        h1 {
-            font-family: 'Pacifico', cursive;
-            color: #000; /* Couleur du texte noire */
-            margin: 0;
-        }
-
-        .menu {
-            background-color: transparent; /* Arrière-plan du menu marron */
-            color: #000; /* Couleur du texte noire */
-            width: 270px;
-            padding: 20px;
-            margin: 0 auto; /* Centrer le menu horizontalement */
-            font-family: Calibri, sans-serif; /* Définir la police sur Calibri */
-        }
-
-        .menu ul {
-            list-style-type: none;
-            padding: 0;
-            text-shadow: 0 0 3px #94550e, 0 0 5px #ffffff;
-        }
-
-        .menu li {
-           /* margin-bottom: 10px; /* Ajouter un espacement entre les éléments du menu */
-            cursor: pointer;
-            text-align: center; /* Centrer le texte horizontalement */
-            font-size: 18px; /* Taille de la police */
-            font-family: "Adobe Caslon Pro", serif; /* Définir la police sur Adobe Caslon Pro */
-            
-        }
-
-        .menu a {
-            text-decoration: none;
-            color: #000; /* Couleur du texte noire */
-        }
-
-        .submenu {
-            background-color: transparent; /* Arrière-plan du sous-menu marron */
-            display: none;
-            margin-left: 20px;
-            padding: 10px;
-            opacity: 0; /* Définir initialement l'opacité à 0 pour l'effet de fondu */
-            transition: opacity 0.5s, transform 0.3s ease-in-out; /* Ajouter des transitions pour l'opacité et la transformation */
-            transform-origin: top; /* Définir l'origine de la transformation en haut */
-        }
-
-       /* .submenu table {
-            width: 100%;
-            border-collapse: collapse;
-        }*/
-        /* Styles pour les éléments du tableau à l'intérieur du sous-menu */
-.submenu table {
-    opacity: 0; /* Définir initialement l'opacité à 0 pour l'effet de fondu */
-    transform: translateY(20px); /* Déplacer verticalement de 20px pour masquer les éléments */
-    transition: opacity 0.5s, transform 0.3s ease-in-out; /* Ajouter des transitions pour l'opacité et la transformation */
-    transform-origin: top; /* Définir l'origine de la transformation en haut */
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La boutique du café - Boutique</title>
+<meta name="description" content="Cafés en grains, capsules, café moulu et machines Caffè Vergnano, avec les prix.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="img/ico.ico" type="image/x-icon">
+<link rel="stylesheet" href="commun.css">
+<style>
+.vitrine { position: relative; padding: 60px 20px 0; text-align: center; overflow: hidden; }
+.retour { position: absolute; z-index: 2; top: 8px; left: 10px; padding: 12px; color: var(--gris); text-decoration: none; }
+.retour:hover { color: var(--ivoire); }
+.etagere { display: flex; justify-content: center; align-items: flex-end; margin: 36px auto 0; padding-bottom: 44px; max-width: 1100px; background: radial-gradient(50% 50% at 50% 50%, #c08d4a, #6d4a21 45%, #0b0a0900); }
+.etagere img { flex: 0 1 auto; height: auto; }
+.etagere img:nth-child(1) { width: 27%; margin-right: -5%; }
+.etagere img:nth-child(2) { width: 23%; margin-right: -4%; z-index: 1; }
+.etagere img:nth-child(3) { width: 27%; z-index: 2; margin-bottom: -12px; }
+.etagere img:nth-child(4) { width: 23%; margin-left: -4%; z-index: 1; }
+.etagere img:nth-child(5) { width: 21%; margin-left: -4%; }
+.rubriques { position: sticky; top: 0; z-index: 5; background: var(--noir); border-block: 1px solid var(--trait); }
+.rubriques div { display: flex; overflow-x: auto; scrollbar-width: none; width: fit-content; max-width: 100%; margin: auto; padding-inline: 8px; }
+.rubriques div::-webkit-scrollbar { display: none; }
+.rubriques a { flex: none; padding: 14px 14px 12px; border-bottom: 2px solid transparent; color: var(--gris); text-decoration: none; }
+.rubriques a[aria-current] { color: var(--ivoire); border-color: var(--or); }
+.rubriques a:focus-visible { outline-offset: -4px; }
+section { max-width: 1240px; margin: auto; padding: 72px 20px 0; }
+.produits { display: grid; grid-template-columns: repeat(var(--m, 2), minmax(0, 1fr)); gap: 40px 16px; margin-top: 24px; }
+article { display: flex; flex-direction: column; align-items: flex-start; }
+.photo { align-self: stretch; height: clamp(230px, 62vw, 400px); display: grid; place-items: center; padding: 16px 8px; background: radial-gradient(50% 50% at 50% 50%, #b98746, #5f411e 52%, #0b0a0900); }
+.photo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; min-height: 0; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+article:hover .photo img { transform: translateY(-6px) scale(1.02); }
+h3 { margin: 14px 0 4px; font-size: 1.1875rem; font-weight: 600; line-height: 1.25; }
+article p { margin: 0; font-size: .9375rem; color: var(--gris); }
+.force { display: flex; gap: 5px; padding-top: 10px; }
+.force i { width: 9px; height: 13px; border: 1px solid var(--or); border-radius: 50%; transform: rotate(24deg); }
+.force .on { background: var(--or); }
+article b { margin-top: auto; padding-top: 12px; font-size: 1.375rem; font-weight: 600; color: var(--or); font-variant-numeric: tabular-nums; }
+article a { padding: 11px 0; font-size: .875rem; white-space: nowrap; text-underline-offset: 4px; text-decoration-color: var(--or); }
+article a:hover { color: var(--or); }
+.machines { --m: 1; }
+@media (max-width: 799px) { article:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.menu { display: block; position: relative; margin-top: 88px; text-decoration: none; }
+.menu img { width: 100%; height: min(100vw, 560px); object-fit: cover; object-position: 50% 60%; }
+.menu::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b0a09, #0b0a0900 30%, #0b0a0900 45%, #0b0a09e6 85%); }
+.menu span { position: absolute; z-index: 1; inset: auto 20px 32px; }
+.menu strong { display: inline-block; margin-top: 16px; padding: 13px 22px; background: var(--or); color: #1a1208; font-weight: 600; }
+.menu:hover strong { background: var(--ivoire); }
+@media (min-width: 800px) {
+    .vitrine { padding-top: 48px; }
+    .etagere { max-width: 820px; margin-top: 28px; }
+    .rubriques a { padding-inline: 20px; }
+    section { padding: 104px 40px 0; }
+    .produits { grid-template-columns: repeat(var(--d), minmax(0, 1fr)); gap: 40px; margin-top: 36px; }
+    .menu span { inset-inline: 40px; bottom: 56px; }
 }
-
-
-        .submenu td {
-            padding: 0; /* Supprimer la marge pour éliminer l'espacement */
-            color: #000; /* Couleur du texte noire pour les cellules de tableau */
-            text-align: center; /* Centrer le contenu horizontalement */
-        }
-
-        /* Ajouter un style pour le choix sélectionné */
-        .selected {
-            background-color: transparent; /* Couleur de fond jaune pour le choix sélectionné */
-        }
-
-        /* Ajouter un style pour le sous-menu ouvert */
-        .submenu-open {
-            display: block;
-            opacity: 1;
-            transform: scaleY(1); /* Mettre à l'échelle verticalement pour afficher le sous-menu */
-        }
-
-        /* Styles pour l'image */
-        .submenu img {
-            width: 30%; /* Largeur de l'image */
-            /* margin: 0 auto; /* Centrer l'image horizontalement */
-            display: block; /* Afficher l'image en tant que bloc pour centrer verticalement */
-            margin: 0 auto 10px; /* Espacement en bas de l'image */
-        }
-
-      /*  table {
-    width: 100%;
-    border-collapse: collapse;
-}*/
-
-table, th, td {
-    border: 1px solid rgba(115, 75, 10, 0);
-}
-
-th, td {
-    padding: 8px;
-    text-align: center;
-    color: #000;
-}
-.prodimg {
-  max-width: 100%;
-  transition: transform 0.3s ease;
-  cursor: pointer;
-}
-.loading-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 9999;
-    justify-content: center;
-    align-items: center;
-    display: flex;
-}
-
-/* Style the image as needed */
-.loading-overlay img {
-    width: 100px; /* Adjust the width and height as needed */
-    height: 100px;
-}
-       
-    </style>
+</style>
 </head>
 <body>
-    <div class="header">
-        <a href="index.html"><img class="logo" src="img/home.png" alt="Logo"></a>
-        <h1>Notre boutique</h1>
+<header class="vitrine">
+    <a class="retour" href="index.html">Accueil</a>
+    <h1>La boutique</h1>
+    <div class="etagere" aria-hidden="true">
+        <img src="img/boutique/ricco.webp" alt="" style="width:20%"><img src="img/boutique/cremoso.webp" alt=""><img src="img/boutique/mach1.webp" alt=""><img src="img/boutique/mouludeca.webp" alt=""><img src="img/boutique/bio.webp" alt="" style="width:18%">
     </div>
-    <div class="menu">
-        <ul>
-            <li class="menu-item" onclick="toggleSubMenu(this)"><a href="#"> <img src="img/coffee-seed.png" alt="Image de la boisson chaude" width="80%"></a>
-                <ul class="submenu">
-                    <li>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/grain-classico.png" class="prodimg"></td></br>
-                                </tr>
-                                <tr>
-                                    <td><U>Grain Classico</U></td>
-                                </tr>
-                                <tr>
-                                    <td>60% Arabica 40% robusta  intensité 4/5 1kg</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>280 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </br>
-                        <table>
-                            
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/Ricco.png" class="prodimg"></td>
-                                </tr>
-                                <tr>
-                                    <td><U>Grain Ricco</U></td>
-                                </tr>
-                                <tr>
-                                    <td>70% Arabica 30% Robusta  intensité 3/5 1 KG</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>340 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </br>
-                        <table>
-                            
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/bio.png" class="prodimg"></td>
-                                </tr>
-                                <tr>
-                                    <td><U>Grain BIO Organic</U></td>
-                                </tr>
-                                <tr>
-                                    <td>100% Arabica 100% BIO  intensité 3/5 1KG</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>450 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        
-                    </li>
-                </ul>
-            </li>
-        </br>
-        <li class="menu-item" onclick="toggleSubMenu(this)"><a href="#"> <img src="img/coffee-capsule.png" alt="Image de la boisson chaude" width="80%"></a>
-                <ul class="submenu">
-                    <li>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/intenso.png" class="prodimg"></td></br>
-                                </tr>
-                                <tr>
-                                    <td><U>Capsule comp Nes Intenso</U></td>
-                                </tr>
-                                <tr>
-                                    <td>Intensité 5/5 60% Arabica</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>60 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </br>
-                        <table>
-                            
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/cremoso.png" class="prodimg"></td>
-                                </tr>
-                                <tr>
-                                    <td><U>Capsule comp Nes Cremoso</U></td>
-                                </tr>
-                                <tr>
-                                    <td>Intensité 4/5 80% Arabica</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>60 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </br>
-                        <table>
-                            
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/arabica.png" class="prodimg"></td>
-                                </tr>
-                                <tr>
-                                    <td><U>Capsule comp Nes Arabica</U></td>
-                                </tr>
-                                <tr>
-                                    <td>Intensité 3/5 100% Arabica</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>60 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </br>
-                        <table>
-                            
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/deca.png" class="prodimg"></td>
-                                </tr>
-                                <tr>
-                                    <td><U>Capsule comp Nes Deca</U></td>
-                                </tr>
-                                <tr>
-                                    <td>Intensité 3/5</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>60 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </br>
-                    </li>
-                </ul>
-            </li>
-        </br>
-        <li class="menu-item" onclick="toggleSubMenu(this)"><a href="#"> <img src="img/filter.png" alt="Image de la boisson chaude" width="80%"></a>
-                <ul class="submenu">
-                    <li>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/moulumoka.png" class="prodimg"></td></br>
-                                </tr>
-                                <tr>
-                                    <td><U>Moulu Moka</U></td>
-                                </tr>
-                                <tr>
-                                    <td>100% Arabica 250G</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>120 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/mouluespreso.png" class="prodimg"></td></br>
-                                </tr>
-                                <tr>
-                                    <td><U>Moulu Espresso</U></td>
-                                </tr>
-                                <tr>
-                                    <td>100% Arabica  pour presse 250G</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>120 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/mouludeca.png" class="prodimg"></td></br>
-                                </tr>
-                                <tr>
-                                    <td><U>Moulu Deca</U></td>
-                                </tr>
-                                <tr>
-                                    <td>100% Arabica</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>120 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </li>
-                </ul>
-            </li>
-        </br>
-        <li class="menu-item" onclick="toggleSubMenu(this)"><a href="#"> <img src="img/coffee-machine.png" alt="Image de la boisson chaude" width="80%"></a>
-                <ul class="submenu">
-                    <li>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/mach1.png" class="prodimg" onclick="zoomImage(this)"></td></br>
-                                </tr>
-                                <tr>
-                                    <td><U>Machine mini tré</U></td>
-                                </tr>
-                                <tr>
-                                    <td>Capsule comp Nes Vergnano</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>1400 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table>
-                            <tbody>
-                                <tr>
-                                    <td><img src="img/mach2.png" class="prodimg"></td></br>
-                                </tr>
-                                <tr>
-                                    <td><U>Machine tré</U></td>
-                                </tr>
-                                <tr>
-                                    <td>Capsule universel Vergnano</td>
-                                </tr>
-                                <tr>
-                                    <td><strong>1700 DH</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </li>
-                </ul>
-            </li>
-            <!-- Reste des éléments de menu -->
-        </ul>
+</header>
+
+<nav class="rubriques" aria-label="Rayons de la boutique">
+    <div>
+        <a href="#grains">Grains</a>
+        <a href="#capsules">Capsules</a>
+        <a href="#moulu">Moulu</a>
+        <a href="#machines">Machines</a>
     </div>
-</br>
-</br>
-</br>
-<div class="loading-overlay" id="loadingOverlay">
-    <img src="img/logo.png" alt="Loading Image">
-</div>
-    <script>
-        function toggleSubMenu(item) {
-    var submenu = item.querySelector('.submenu');
-    if (submenu) {
-        // Check if the submenu is currently open
-        var isOpen = submenu.classList.contains('submenu-open');
+</nav>
 
-        // Close all open submenus first
-        var allSubmenus = document.querySelectorAll('.submenu');
-        allSubmenus.forEach(function (element) {
-            element.classList.remove('submenu-open');
-        });
+<main>
+    <section id="grains">
+        <h2>Café en grains</h2>
+        <div class="produits" style="--d: 3">
+        <article>
+            <div class="photo"><img src="img/boutique/grain-classico.webp" alt="Grain Classico" width="294" height="640" loading="lazy"></div>
+            <h3>Grain Classico</h3>
+            <p>60&nbsp;% arabica, 40&nbsp;% robusta<br>1 kg</p>
+            <p class="force" role="img" aria-label="Intensité 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></p>
+            <b>280 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Grain%20Classico%20%28280%20DH%29." target="_blank" rel="noopener" aria-label="Demander Grain Classico sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        <article>
+            <div class="photo"><img src="img/boutique/ricco.webp" alt="Grain Ricco" width="294" height="640" loading="lazy"></div>
+            <h3>Grain Ricco</h3>
+            <p>70&nbsp;% arabica, 30&nbsp;% robusta<br>1 kg</p>
+            <p class="force" role="img" aria-label="Intensité 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></p>
+            <b>340 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Grain%20Ricco%20%28340%20DH%29." target="_blank" rel="noopener" aria-label="Demander Grain Ricco sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        <article>
+            <div class="photo"><img src="img/boutique/bio.webp" alt="Grain Bio Organic" width="303" height="640" loading="lazy"></div>
+            <h3>Grain Bio Organic</h3>
+            <p>100&nbsp;% arabica, 100&nbsp;% bio<br>1 kg</p>
+            <p class="force" role="img" aria-label="Intensité 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></p>
+            <b>450 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Grain%20Bio%20Organic%20%28450%20DH%29." target="_blank" rel="noopener" aria-label="Demander Grain Bio Organic sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        </div>
+    </section>
 
-        // If the submenu is not open, open it
-        if (!isOpen) {
-            submenu.classList.add('submenu-open');
+    <section id="capsules">
+        <h2>Capsules</h2>
+        <div class="produits" style="--d: 4">
+        <article>
+            <div class="photo"><img src="img/boutique/intenso.webp" alt="Capsules Intenso" width="437" height="640" loading="lazy"></div>
+            <h3>Capsules Intenso</h3>
+            <p>60&nbsp;% arabica<br>compatibles Nespresso</p>
+            <p class="force" role="img" aria-label="Intensité 5 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p>
+            <b>60 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Capsules%20Intenso%20%2860%20DH%29." target="_blank" rel="noopener" aria-label="Demander Capsules Intenso sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        <article>
+            <div class="photo"><img src="img/boutique/cremoso.webp" alt="Capsules Cremoso" width="467" height="640" loading="lazy"></div>
+            <h3>Capsules Cremoso</h3>
+            <p>80&nbsp;% arabica<br>compatibles Nespresso</p>
+            <p class="force" role="img" aria-label="Intensité 4 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></p>
+            <b>60 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Capsules%20Cremoso%20%2860%20DH%29." target="_blank" rel="noopener" aria-label="Demander Capsules Cremoso sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        <article>
+            <div class="photo"><img src="img/boutique/arabica.webp" alt="Capsules Arabica" width="463" height="640" loading="lazy"></div>
+            <h3>Capsules Arabica</h3>
+            <p>100&nbsp;% arabica<br>compatibles Nespresso</p>
+            <p class="force" role="img" aria-label="Intensité 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></p>
+            <b>60 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Capsules%20Arabica%20%2860%20DH%29." target="_blank" rel="noopener" aria-label="Demander Capsules Arabica sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        <article>
+            <div class="photo"><img src="img/boutique/deca.webp" alt="Capsules Déca" width="470" height="640" loading="lazy"></div>
+            <h3>Capsules Déca</h3>
+            <p>Décaféiné<br>compatibles Nespresso</p>
+            <p class="force" role="img" aria-label="Intensité 3 sur 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></p>
+            <b>60 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Capsules%20D%C3%A9ca%20%2860%20DH%29." target="_blank" rel="noopener" aria-label="Demander Capsules Déca sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        </div>
+    </section>
 
-            // Add a delay before displaying the table elements one by one
-            var tableElements = submenu.querySelectorAll('table');
-            tableElements.forEach(function (table, index) {
-                setTimeout(function () {
-                    table.style.opacity = 1;
-                    table.style.transform = 'translateY(0)';
-                }, index * 200); // Adjust the delay as needed
-            });
-        }
-    }
+    <section id="moulu">
+        <h2>Café moulu</h2>
+        <div class="produits" style="--d: 3">
+        <article>
+            <div class="photo"><img src="img/boutique/moulumoka.webp" alt="Moulu Moka" width="429" height="556" loading="lazy"></div>
+            <h3>Moulu Moka</h3>
+            <p>100&nbsp;% arabica<br>250 g</p>
+            <b>120 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Moulu%20Moka%20%28120%20DH%29." target="_blank" rel="noopener" aria-label="Demander Moulu Moka sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        <article>
+            <div class="photo"><img src="img/boutique/mouluespreso.webp" alt="Moulu Espresso" width="424" height="553" loading="lazy"></div>
+            <h3>Moulu Espresso</h3>
+            <p>100&nbsp;% arabica, pour presse<br>250 g</p>
+            <b>120 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Moulu%20Espresso%20%28120%20DH%29." target="_blank" rel="noopener" aria-label="Demander Moulu Espresso sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        <article>
+            <div class="photo"><img src="img/boutique/mouludeca.webp" alt="Moulu Déca" width="439" height="578" loading="lazy"></div>
+            <h3>Moulu Déca</h3>
+            <p>100&nbsp;% arabica<br>250 g</p>
+            <b>120 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Moulu%20D%C3%A9ca%20%28120%20DH%29." target="_blank" rel="noopener" aria-label="Demander Moulu Déca sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        </div>
+    </section>
+
+    <section id="machines">
+        <h2>Machines</h2>
+        <div class="produits machines" style="--d: 2">
+        <article>
+            <div class="photo"><img src="img/boutique/mach1.webp" alt="Machine Mini Tré" width="371" height="428" loading="lazy"></div>
+            <h3>Machine Mini Tré</h3>
+            <p>Vergnano<br>capsules compatibles Nespresso</p>
+            <b>1&nbsp;400 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Machine%20Mini%20Tr%C3%A9%20%281400%20DH%29." target="_blank" rel="noopener" aria-label="Demander Machine Mini Tré sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        <article>
+            <div class="photo"><img src="img/boutique/mach2.webp" alt="Machine Tré" width="616" height="640" loading="lazy"></div>
+            <h3>Machine Tré</h3>
+            <p>Vergnano<br>capsules universelles</p>
+            <b>1&nbsp;700 DH</b>
+            <a href="https://wa.me/212661138859?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20%3A%20Machine%20Tr%C3%A9%20%281700%20DH%29." target="_blank" rel="noopener" aria-label="Demander Machine Tré sur WhatsApp">Demander sur WhatsApp</a>
+        </article>
+        </div>
+    </section>
+
+</main>
+
+<a class="menu" href="Menu.html">
+    <img src="img/photo1.webp" alt="" loading="lazy">
+    <span><h2>Et sur place&nbsp;?</h2><strong>Voir le menu</strong></span>
+</a>
+
+<script>
+// Surligne le rayon affiché
+{
+    const onglets = [...document.querySelectorAll('.rubriques a')], rayons = onglets.map(a => document.querySelector(a.hash));
+    const suivre = () => {
+        let n = -1;
+        rayons.forEach((r, i) => { if (r.getBoundingClientRect().top <= 160) n = i; });
+        onglets.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    };
+    addEventListener('scroll', suivre, { passive: true });
+    suivre();
 }
-// Function to show the loading overlay
-function showLoadingOverlay() {
-    document.getElementById('loadingOverlay').style.display = 'flex';
-}
-
-// Function to hide the loading overlay
-function hideLoadingOverlay() {
-    document.getElementById('loadingOverlay').style.display = 'none';
-}
-
-// Simulate a delay to hide the loading overlay (you can replace this with your page transition logic)
-function simulatePageTransition() {
-    showLoadingOverlay();
-
-    setTimeout(function() {
-        hideLoadingOverlay();
-    }, 750); // Replace 2000 with your actual page load time
-}
-
-// Add an event listener to simulate the page transition
-document.addEventListener('DOMContentLoaded', simulatePageTransition);
-
-    </script>
+</script>
 </body>
 </html>
