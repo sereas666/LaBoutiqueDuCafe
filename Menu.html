@@ -1,254 +1,334 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-    <link rel="icon" href="img/ico.ico" type="image/x-icon">
-    <title>Menu - La boutique du café</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-image: url('img/bgg.png'); /* Définir l'image de fond */
-            background-size: cover; /* Couvrir toute la fenêtre d'affichage */
-            background-attachment: fixed; /* Image de fond fixe */
-            background-color: transparent; /* Couleur de fond transparente */
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La boutique du café - Menu</title>
+<meta name="claude:search" content="Menu de café en images, noir et or. On fait glisser les boissons et pâtisseries sur un comptoir et on touche un produit de la liste pour le voir avec son prix.">
+<meta name="description" content="Le menu de La boutique du café en images : cafés, thés, boissons fraîches, jus, pâtisseries et formules ftour, avec les prix.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="img/ico.ico" type="image/x-icon">
+<style>
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: dark; --noir: #0b0a09; --ivoire: #f4ead9; --or: #dcb275; --gris: #ab9d86; --trait: #2f2921; }
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--noir); scroll-behavior: smooth; scroll-padding-top: 60px; }
+body { margin: 0; background: var(--noir); color: var(--ivoire); font: 400 1.0625rem/1.4 "Hanken Grotesk", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, .legende p { font-family: "Bodoni Moda", Didot, serif; font-weight: 400; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.375rem, 9vw, 4.25rem); line-height: 1.05; letter-spacing: -.01em; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; }
+b { font-weight: 600; color: var(--or); white-space: nowrap; font-variant-numeric: tabular-nums; }
+small { display: block; font-size: .9375rem; color: var(--gris); }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 3px; }
 
-        .header {
-            display: flex;
-            justify-content: center; /* Centrer horizontalement dans l'en-tête */
-            align-items: center; /* Centrer verticalement dans l'en-tête */
-            background-color: transparent;
-            padding: 10px;
-        }
+/* Ouverture */
+.ouverture { position: relative; height: calc(100svh - 52px); min-height: 520px; max-height: 1000px; overflow: hidden; }
+.ouverture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.ouverture img { top: 9%; height: 91%; }
+.ouverture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0b0a09 0, #0b0a0900 34%, #0b0a0900 86%, #0b0a09); }
+.ouverture h1 { position: absolute; z-index: 1; inset: clamp(64px, 10svh, 100px) 20px auto; text-align: center; font-size: clamp(2.875rem, 13.5vw, 7rem); line-height: .98; letter-spacing: -.02em; }
+.retour { position: absolute; z-index: 2; top: 8px; left: 10px; padding: 12px; color: var(--gris); text-decoration: none; }
+.retour:hover { color: var(--ivoire); }
 
-        .logo {
-            width: 60px;
-            height: 60px;
-            position: absolute;
-  top: 0;
-  left: 0;
-        }
-        .minilogo {
-            width: 80%;
-        }
+/* Rubriques */
+.rubriques { position: sticky; top: 0; z-index: 5; background: var(--noir); border-block: 1px solid var(--trait); }
+.rubriques div { display: flex; overflow-x: auto; scrollbar-width: none; width: fit-content; max-width: 100%; margin: auto; padding-inline: 8px; }
+.rubriques a { flex: none; padding: 14px 14px 12px; border-bottom: 2px solid transparent; color: var(--gris); text-decoration: none; }
+.rubriques a[aria-current] { color: var(--ivoire); border-color: var(--or); }
+.rubriques a:focus-visible { outline-offset: -4px; }
 
-        h1 {
-            font-family: 'Pacifico', cursive;
-            color: #000; /* Couleur du texte noire */
-            margin: 0;
-        }
+/* Rayon = comptoir en images + liste */
+.rayon { max-width: 1240px; margin: auto; padding: 72px 0 8px; }
+.rayon h2 { padding-inline: 20px; }
+.comptoir { position: relative; }
+.piste { --l: min(74vw, 330px); display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: calc(50% - var(--l) / 2); position: relative; }
+.rubriques div::-webkit-scrollbar, .piste::-webkit-scrollbar { display: none; }
+.piste img { flex: none; display: block; width: var(--l); aspect-ratio: 4 / 5; height: auto; scroll-snap-align: center; opacity: .3; transform: scale(.8); transform-origin: 50% 88%; transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1); cursor: pointer; }
+.piste img.actif { opacity: 1; transform: none; }
+.legende { text-align: center; padding: 4px 64px 22px; min-height: 104px; }
+.legende p { font-size: 1.75rem; line-height: 1.15; }
+.legende b { display: block; font-size: 1.375rem; margin-top: 4px; }
+.fleche { position: absolute; bottom: 44px; width: 48px; height: 48px; padding: 0; border: 1px solid var(--trait); border-radius: 50%; background: none; color: var(--or); cursor: pointer; }
+.fleche:hover { border-color: var(--or); }
+.fleche svg { display: block; margin: auto; }
+.avant { left: 16px; } .apres { right: 16px; }
+.liste { padding-inline: 20px; }
+.liste li { border-top: 1px solid var(--trait); }
+.liste li, .liste button { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+.liste button { width: 100%; padding: 13px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.liste button[aria-pressed=true] span { color: var(--or); }
+.liste button:hover span { color: var(--or); }
 
-        .menu {
-            background-color: transparent; /* Arrière-plan du menu marron */
-            color: #000; /* Couleur du texte noire */
-            width: 270px;
-            padding: 20px;
-            margin: 0 auto; /* Centrer le menu horizontalement */
-            font-family: Calibri, sans-serif; /* Définir la police sur Calibri */
-        }
+/* Ftour */
+.ftour { position: relative; margin-top: 88px; }
+.ftour > img { display: block; width: 100%; height: min(105vw, 640px); object-fit: cover; object-position: 50% 70%; filter: brightness(.88); }
+.ftour > img { -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 62%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 62%, transparent); }
+.formules { max-width: 1240px; margin: -84px auto 0; padding: 0 20px; position: relative; }
+.formules article { border-top: 1px solid var(--trait); padding: 20px 0 22px; }
+h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.formules h2 { margin-bottom: 28px; }
+.formules li { position: relative; padding: 3px 0 3px 20px; }
+.formules li + li::before { content: "+"; position: absolute; left: 0; color: var(--or); }
 
-        .menu ul {
-            list-style-type: none;
-            padding: 0;
-        }
+/* Boutique */
+.boutique { display: block; position: relative; margin-top: 72px; text-decoration: none; overflow: hidden; }
+.boutique img { display: block; width: 100%; height: min(110vw, 620px); object-fit: cover; object-position: 50% 74%; filter: brightness(.62); }
+/* degrade pour lire le titre sur la photo */
+.boutique::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(#0b0a09, #0b0a0900 30%, #0b0a0920 50%, #0b0a09d9 80%); }
+.boutique span { z-index: 2; position: absolute; inset: auto 20px 32px; max-width: 1200px; margin: auto; }
+.boutique strong { display: inline-block; margin-top: 16px; padding: 13px 22px; background: var(--or); color: #1a1208; font-weight: 600; }
+.boutique:hover strong { background: var(--ivoire); }
 
-        .menu li {
-    margin-bottom: 30px; /* Conserve l'espacement entre les éléments du menu */
-    cursor: pointer;
-    text-align: center; /* Centre le texte horizontalement */
-    text-shadow: 0 0 3px #94550e, 0 0 5px #ffffff;
+@media (min-width: 900px) {
+    .rubriques a { padding-inline: 20px; }
+    .rayon.pret { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 72px; padding: 120px 40px 0; align-items: start; }
+    .rayon.pret .comptoir { grid-row: 1 / 3; position: sticky; top: 72px; }
+    .rayon.pret h2, .rayon.pret .liste { grid-column: 2; padding-inline: 0; }
+    .rayon.pret h2 { padding-bottom: 28px; }
+    .rayon.pret:nth-of-type(even) .comptoir { grid-column: 2; }
+    .rayon.pret:nth-of-type(even) h2, .rayon.pret:nth-of-type(even) .liste { grid-column: 1; }
+    .piste { --l: min(400px, calc((100svh - 220px) * .8)); }
+    .legende p { font-size: 2.125rem; }
+    .liste button { padding: 14px 0; }
+    .formules { padding-inline: 40px; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 48px; }
+    .formules h2 { grid-column: 1 / -1; }
+    .formules article { grid-column: span 2; }
+    .formules article:nth-of-type(-n + 2) { grid-column: span 3; }
+    .boutique span { inset-inline: 40px; bottom: 56px; }
 }
-
-        .menu a {
-            text-decoration: none;
-            color: #000; /* Couleur du texte noire */
-        }
-
-        .submenu {
-            background-color: transparent; /* Arrière-plan du sous-menu marron */
-            display: none;
-            margin-left: 20px;
-            padding: 10px;
-            opacity: 0; /* Définir initialement l'opacité à 0 pour l'effet de fondu */
-            transition: opacity 0.5s, transform 0.3s ease-in-out; /* Ajouter des transitions pour l'opacité et la transformation */
-            transform-origin: top; /* Définir l'origine de la transformation en haut */
-        }
-
-        .submenu table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .submenu td {
-            padding: 0; /* Supprimer la marge pour éliminer l'espacement */
-            color: #000; /* Couleur du texte noire pour les cellules de tableau */
-            text-align: center; /* Centrer le contenu horizontalement */
-        }
-
-        /* Ajouter un style pour le choix sélectionné */
-        .selected {
-            background-color: transparent; /* Couleur de fond jaune pour le choix sélectionné */
-        }
-
-        /* Ajouter un style pour le sous-menu ouvert */
-        .submenu-open {
-            display: block;
-            opacity: 1;
-            transform: scaleY(1); /* Mettre à l'échelle verticalement pour afficher le sous-menu */
-        }
-
-        /* Styles pour l'image */
-        .submenu img {
-            width: 270px; /* Largeur de l'image */
-             margin: 0 auto; /* Centrer l'image horizontalement */
-             /* Afficher l'image en tant que bloc pour centrer verticalement */
-            margin: 0 auto 10px; /* Espacement en bas de l'image */
-        }
-        .ftour {
-    width: 100px; /* La nouvelle largeur que vous souhaitez pour ces images */
+@media (min-aspect-ratio: 1/1) {
+    .ouverture h1 { top: clamp(36px, 6svh, 64px); font-size: min(9vw, 15svh); }
+    .ouverture img { top: 23%; height: 77%; object-fit: contain; }
+    .ouverture::after { background: linear-gradient(#0b0a0900 88%, #0b0a09); }
 }
-.clicked-logo {
-    transform: scale(1.2); /* You can adjust the scale factor for the desired effect */
-    transition: transform 0.3s; /* Add a smooth transition effect */
-}
-.loading-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 9999;
-    justify-content: center;
-    align-items: center;
-    display: flex;
-}
-
-/* Style the image as needed */
-.loading-overlay img {
-    width: 100px; /* Adjust the width and height as needed */
-    height: 100px;
-}
-.decalage-gauche {
-    margin-left: 150px; /* Vous pouvez ajuster la valeur selon vos préférences */
-}
-    </style>
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
-    <div class="header">
-        <a href="index.html" id="home-link">
-            <img class="logo" src="img/home.png" alt="Logo" id="header-logo">
-        </a>
-        <h1>Menu</h1>
+<header class="ouverture">
+    <a class="retour" href="index.html">Accueil</a>
+    <h1>La boutique du&nbsp;café</h1>
+    <picture>
+        <source media="(min-aspect-ratio: 1/1)" srcset="img/menu/ouverture-large.webp">
+        <img src="img/menu/ouverture.webp" alt="Boissons de la carte alignées sur un comptoir noir" fetchpriority="high">
+    </picture>
+</header>
+
+<nav class="rubriques" aria-label="Rubriques du menu">
+    <div>
+        <a href="#cafes">Cafés</a>
+        <a href="#thes">Thés</a>
+        <a href="#glaces">Frais</a>
+        <a href="#jus">Jus</a>
+        <a href="#gateaux">Gâteaux</a>
+        <a href="#viennoiseries">Viennoiseries</a>
+        <a href="#ftour">Ftour</a>
     </div>
-    <div class="menu">
-        <ul>
-            <li class="menu-item" onclick="toggleSubMenu(this)"><a href="#"> <img src="img/Mboisson-chaude.png" alt="minilogo" class="minilogo">
-                <ul class="submenu">
-                    <li>
-                        <img src="img/bchaude.png" alt="Image de la boisson chaude" class="minilogo decalage-gauche"> <!-- Image centrée -->
-                    </li>
-                </ul>
-            </li>
-            <li class="menu-item" onclick="toggleSubMenu(this)"><a href="#"> <img src="img/Mboisson-fraiche.png" alt="minilogo" class="minilogo">
-                <ul class="submenu">
-                    <li>
-                        <img src="img/bfraiche.png" alt="Image de la boisson fraiche" class="minilogo decalage-gauche"> <!-- Image centrée -->
-                    </li>
-                </ul>
-            </li>
-            <li class="menu-item" onclick="toggleSubMenu(this)"><a href="#"> <img src="img/Mpv.png" alt="minilogo" class="minilogo">
-                <ul class="submenu">
-                    <li>
-                        <img src="img/pev.png" alt="Image de la patisserie et viennoiserie" class="minilogo decalage-gauche"> <!-- Image centrée -->
-                    </li>
-                </ul>
-            </li>
-            <li class="menu-item" onclick="toggleSubMenu(this)"><a href="#"> <img src="img/ptidej.png" alt="minilogo1" class="minilogo">
-                <ul class="submenu">
-                    <li>
-                        <img class="ftour" src="img/ftour1.png" alt="Image du petit dejeuner" width="150">
-                        <img class="ftour" src="img/ftour2.png" alt="Image du petit dejeuner" width="150">
-                        <img class="ftour" src="img/ftour3.png" alt="Image du petit dejeuner" width="150">
-                        <img class="ftour" src="img/ftour4.png" alt="Image du petit dejeuner" width="150">
-                        <img class="ftour" src="img/ftour5.png" alt="Image du petit dejeuner" width="150">
-                    </li>
-                </ul>
-            </li>
+</nav>
+
+<!--
+  POUR MODIFIER LE MENU : un produit = une ligne.
+  <li data-img="espresso"><span>Espresso</span> <b>12 DH</b></li>
+  data-img est le nom de l'image dans img/menu (sans .webp). Le comptoir en images se met à jour tout seul.
+-->
+<main>
+    <section class="rayon" id="cafes">
+        <h2>Cafés et chocolats</h2>
+        <ul class="liste">
+            <li data-img="espresso"><span>Espresso</span> <b>12 DH</b></li>
+            <li data-img="espresso_eau"><span>Espresso + Sidi Ali</span> <b>14 DH</b></li>
+            <li data-img="americano"><span>Americano</span> <b>14 DH</b></li>
+            <li data-img="americano_eau"><span>Americano + Sidi Ali</span> <b>16 DH</b></li>
+            <li data-img="capsule"><span>Espresso capsule <small>déca</small></span> <b>15 DH</b></li>
+            <li data-img="creme"><span>Café crème</span> <b>15 DH</b></li>
+            <li data-img="creme_eau"><span>Café crème + Sidi Ali</span> <b>17 DH</b></li>
+            <li data-img="cappuccino"><span>Cappuccino</span> <b>17 DH</b></li>
+            <li data-img="cappuccino_eau"><span>Cappuccino + Sidi Ali</span> <b>19 DH</b></li>
+            <li data-img="macchiato"><span>Caramel macchiato</span> <b>23 DH</b></li>
+            <li data-img="moka"><span>Moka <small>café, mousse de lait, chocolat</small></span> <b>25 DH</b></li>
+            <li data-img="chocolat"><span>Chocolat chaud</span> <b>20 DH</b></li>
+            <li data-img="ancienne"><span>Chocolat à l’ancienne</span> <b>26 DH</b></li>
         </ul>
-    </div>
-    <div class="loading-overlay" id="loadingOverlay">
-        <img src="img/logo.png" alt="Loading Image">
-    </div>
-    <script>
-        function toggleSubMenu(item) {
-            var submenu = item.querySelector('.submenu');
-            if (submenu) {
-                // Check if the submenu is currently open
-                var isOpen = submenu.classList.contains('submenu-open');
-                
-                // Close all open submenus first
-                var allSubmenus = document.querySelectorAll('.submenu');
-                allSubmenus.forEach(function (element) {
-                    element.classList.remove('submenu-open');
-                });
+    </section>
 
-                // If the submenu is not open, open it
-                if (!isOpen) {
-                    submenu.classList.add('submenu-open');
-                }
-            }
-        }
+    <section class="rayon" id="thes">
+        <h2>Thés et infusions</h2>
+        <ul class="liste">
+            <li data-img="the_menthe"><span>Thé à la menthe</span> <b>12 DH</b></li>
+            <li data-img="verveine"><span>Verveine</span> <b>12 DH</b></li>
+            <li data-img="lait"><span>Lait chaud</span> <b>10 DH</b></li>
+            <li data-img="the_vert"><span>Thé vert</span> <b>12 DH</b></li>
+            <li data-img="the_noir"><span>Thé noir</span> <b>12 DH</b></li>
+            <li data-img="the_citron"><span>Thé au citron</span> <b>12 DH</b></li>
+            <li data-img="the_anglais"><span>Thé anglais</span> <b>15 DH</b></li>
+        </ul>
+    </section>
 
-        // Event listener to close the submenu when clicking outside
-        document.addEventListener('click', function (event) {
-            var clickedElement = event.target;
-            if (!clickedElement.closest('.menu')) {
-                // Clicked outside the menu, so close all submenus
-                var allSubmenus = document.querySelectorAll('.submenu');
-                allSubmenus.forEach(function (element) {
-                    element.classList.remove('submenu-open');
-                });
-            }
-        });
-        document.addEventListener('DOMContentLoaded', function () {
-    // Get the logo element
-    const headerLogo = document.getElementById('header-logo');
-    
-    // Add a click event listener to the logo
-    headerLogo.addEventListener('click', function () {
-        // Toggle the "clicked-logo" class to add or remove the effect
-        headerLogo.classList.toggle('clicked-logo');
+    <section class="rayon" id="glaces">
+        <h2>Boissons fraîches</h2>
+        <ul class="liste">
+            <li data-img="iced_coffee"><span>Iced coffee</span> <b>18 DH</b></li>
+            <li data-img="iced_latte"><span>Iced latte <small>vanille, caramel ou noisette</small></span> <b>23 DH</b></li>
+            <li data-img="iced_macchiato"><span>Iced caramel macchiato</span> <b>28 DH</b></li>
+            <li data-img="frappuccino"><span>Iced frappuccino <small>vanille, caramel ou noisette</small></span> <b>28 DH</b></li>
+            <li data-img="frozen_choc"><span>Frozen chocolate <small>chocolat chaud, glaçons, lait, crème chantilly</small></span> <b>26 DH</b></li>
+            <li data-img="iced_choc"><span>Iced chocolate</span> <b>30 DH</b></li>
+            <li data-img="milkshake"><span>Milkshake <small>vanille, chocolat ou fraise</small></span> <b>24 DH</b></li>
+            <li data-img="milkshake_oreo"><span>Milkshake Oreo</span> <b>28 DH</b></li>
+            <li data-img="milkshake_caramel"><span>Milkshake caramel</span> <b>28 DH</b></li>
+            <li data-img="smoothie"><span>Smoothies <small>à base de lait et fruits au choix</small></span> <b>24 DH</b></li>
+            <li data-img="cocktail"><span>Cocktail <small>à base d’orange et fruits au choix</small></span> <b>28 DH</b></li>
+        </ul>
+    </section>
+
+    <section class="rayon" id="jus">
+        <h2>Jus et sodas</h2>
+        <ul class="liste">
+            <li data-img="jus_orange"><span>Jus d’orange</span> <b>18 DH</b></li>
+            <li data-img="jus_carotte"><span>Jus de carotte</span> <b>20 DH</b></li>
+            <li data-img="jus_banane"><span>Jus de banane</span> <b>22 DH</b></li>
+            <li data-img="jus_fruit"><span>Jus de fruit <small>selon saison</small></span> <b>22 DH</b></li>
+            <li data-img="jus_citron"><span>Jus de citron</span> <b>18 DH</b></li>
+            <li data-img="jus_gingembre"><span>Jus de citron gingembre</span> <b>20 DH</b></li>
+            <li data-img="iced_tea"><span>Iced tea</span> <b>14 DH</b></li>
+            <li data-img="soda"><span>Soda</span> <b>12 DH</b></li>
+            <li data-img="eau_gazeuse"><span>Eau gazeuse 33 cl</span> <b>12 DH</b></li>
+            <li data-img="eau_minerale"><span>Eau minérale 50 cl</span> <b>8 DH</b></li>
+        </ul>
+    </section>
+
+    <section class="rayon" id="gateaux">
+        <h2>Gâteaux et crêpes</h2>
+        <ul class="liste">
+            <li data-img="cookies"><span>Cookies</span> <b>13 DH</b></li>
+            <li data-img="cake_citron"><span>Cake au citron</span> <b>15 DH</b></li>
+            <li data-img="cake_choco"><span>Cake au chocolat</span> <b>16 DH</b></li>
+            <li data-img="carrot"><span>Carrot cake</span> <b>28 DH</b></li>
+            <li data-img="red_velvet"><span>Red velvet cake</span> <b>25 DH</b></li>
+            <li data-img="layer_lemon"><span>Layer lemon cake</span> <b>28 DH</b></li>
+            <li data-img="muffin"><span>Muffin chocolat</span> <b>18 DH</b></li>
+            <li data-img="brownie"><span>Brownie Oreo</span> <b>20 DH</b></li>
+            <li data-img="crepe_nutella"><span>Crêpe Nutella</span> <b>18 DH</b></li>
+            <li data-img="crepe_banane"><span>Crêpe banane Nutella</span> <b>20 DH</b></li>
+        </ul>
+    </section>
+
+    <section class="rayon" id="viennoiseries">
+        <h2>Viennoiseries et toasts</h2>
+        <ul class="liste">
+            <li data-img="croissant"><span>Croissant</span> <b>6 DH</b></li>
+            <li data-img="pain_chocolat"><span>Pain au chocolat / Shneck</span> <b>8 DH</b></li>
+            <li data-img="croissant_amandes"><span>Croissant aux amandes</span> <b>10 DH</b></li>
+            <li data-img="toast_fromage"><span>Toast au fromage</span> <b>10 DH</b></li>
+            <li data-img="toast_charcuterie"><span>Toast charcuterie fromage</span> <b>13 DH</b></li>
+            <li data-img="toast_special"><span>Toast spécial</span> <b>17 DH</b></li>
+        </ul>
+    </section>
+
+    <div class="ftour" id="ftour" role="region" aria-labelledby="titre-ftour">
+        <img src="img/photo1.webp" alt="Cappuccino et croissants servis sur une table en bois" loading="lazy">
+        <div class="formules">
+            <h2 id="titre-ftour">Ftour</h2>
+            <article>
+                <h3>Ftour pizza marocaine <b>18 DH</b></h3>
+                <ul><li>Pizza marocaine</li><li>Café ou thé à la menthe</li></ul>
+            </article>
+            <article>
+                <h3>Ftour express <b>25 DH</b></h3>
+                <ul><li>Boisson au choix <small>café, café allongé, café au lait ou thé</small></li><li>Viennoiserie ou toast au fromage</li><li>Jus d’orange ou jus de carotte</li><li>Sidi Ali</li></ul>
+            </article>
+            <article>
+                <h3>Ftour œuf au plat / brouillé <b>30 DH</b></h3>
+                <ul><li>Boisson au choix <small>café, café allongé, café au lait ou thé</small></li><li>Œuf au plat ou brouillé</li><li>Jus d’orange ou jus de carotte</li><li>Sidi Ali</li></ul>
+            </article>
+            <article>
+                <h3>Ftour khlii <b>40 DH</b></h3>
+                <ul><li>Boisson au choix <small>café, café allongé, café au lait ou thé</small></li><li>Œuf au khlii</li><li>Jus d’orange ou jus de carotte</li><li>Sidi Ali</li></ul>
+            </article>
+            <article>
+                <h3>Ftour spécial <b>40 DH</b></h3>
+                <ul><li>Boisson au choix <small>café, café allongé, café au lait ou thé</small></li><li>2 assortiments au choix <small>viennoiserie, cake, œuf au plat, œuf brouillé ou toast au fromage</small></li><li>Jus d’orange ou jus de carotte</li><li>Sidi Ali</li></ul>
+            </article>
+        </div>
+    </div>
+</main>
+
+<a class="boutique" href="Boutique.html">
+    <img src="img/photo2.webp" alt="" loading="lazy">
+    <span><h2>Le même café, chez vous</h2><strong>Voir la boutique</strong></span>
+</a>
+
+<script>
+{
+const doux = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const fleche = (cls, nom, d) => `<button class="fleche ${cls}" type="button" aria-label="${nom}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg></button>`;
+
+// Construit le comptoir en images de chaque rayon à partir de sa liste
+document.querySelectorAll('.rayon').forEach(rayon => {
+    const lignes = [...rayon.querySelectorAll('.liste li')];
+    const comptoir = document.createElement('div');
+    comptoir.className = 'comptoir';
+    comptoir.innerHTML = '<div class="piste"></div><div class="legende"><p></p><b></b></div>' + fleche('avant', 'Produit précédent', 'M12 4l-6 6 6 6') + fleche('apres', 'Produit suivant', 'M8 4l6 6-6 6');
+    const piste = comptoir.firstChild, [titre, prix] = comptoir.querySelector('.legende').children;
+    let actif = -1, cible = -1, minuterie;
+
+    const produits = lignes.map((li, i) => {
+        const img = new Image(520, 650);
+        img.loading = 'lazy'; img.alt = ''; img.src = `img/menu/${li.dataset.img}.webp`;
+        img.onclick = () => aller(i);
+        piste.append(img);
+        const bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.append(...li.childNodes);
+        bouton.onclick = () => aller(i);
+        li.append(bouton);
+        return { img, bouton, nom: bouton.querySelector('span').firstChild.textContent.trim(), prix: bouton.querySelector('b').textContent };
     });
+    function montrer(i) {
+        if (i === actif) return;
+        actif = i;
+        produits.forEach((p, k) => { p.img.classList.toggle('actif', k === i); p.bouton.setAttribute('aria-pressed', k === i); });
+        titre.textContent = produits[i].nom; prix.textContent = produits[i].prix;
+    }
+    function aller(i) {
+        i = (i + produits.length) % produits.length;
+        const img = produits[i].img;
+        cible = i; montrer(i);
+        clearTimeout(minuterie); minuterie = setTimeout(() => cible = -1, 900);
+        piste.scrollTo({ left: img.offsetLeft - (piste.clientWidth - img.offsetWidth) / 2, behavior: doux });
+        // Sur téléphone, on remonte au comptoir s'il n'est plus visible
+        const haut = comptoir.getBoundingClientRect().top;
+        if (haut < 0 && innerWidth < 900) scrollBy({ top: haut - 64, behavior: doux });
+    }
+    piste.addEventListener('scroll', () => {
+        if (cible >= 0) return;
+        montrer(Math.max(0, Math.min(produits.length - 1, Math.round(piste.scrollLeft / produits[0].img.offsetWidth))));
+    }, { passive: true });
+    if (matchMedia('(hover: hover) and (min-width: 900px)').matches) produits.forEach((p, i) => p.bouton.addEventListener('mouseenter', () => { if (i !== actif) aller(i); }));
+    comptoir.querySelector('.avant').onclick = () => aller(actif - 1);
+    comptoir.querySelector('.apres').onclick = () => aller(actif + 1);
+    comptoir.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') aller(actif - 1); if (e.key === 'ArrowRight') aller(actif + 1); });
+    rayon.querySelector('h2').after(comptoir);
+    rayon.classList.add('pret');
+    montrer(0);
 });
-// Function to show the loading overlay
-function showLoadingOverlay() {
-    document.getElementById('loadingOverlay').style.display = 'flex';
+
+// Surligne la rubrique affichée
+const onglets = [...document.querySelectorAll('.rubriques a')], cibles = onglets.map(a => document.querySelector(a.hash)), barre = document.querySelector('.rubriques div');
+let courant = -2;
+function suivre() {
+    let n = -1;
+    cibles.forEach((c, i) => { if (c.getBoundingClientRect().top <= 160) n = i; });
+    if (n === courant) return;
+    courant = n;
+    onglets.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    if (n >= 0) barre.scrollTo({ left: onglets[n].offsetLeft - barre.clientWidth / 2 + onglets[n].offsetWidth / 2, behavior: doux });
 }
-
-// Function to hide the loading overlay
-function hideLoadingOverlay() {
-    document.getElementById('loadingOverlay').style.display = 'none';
+addEventListener('scroll', suivre, { passive: true });
+suivre();
 }
-
-// Simulate a delay to hide the loading overlay (you can replace this with your page transition logic)
-function simulatePageTransition() {
-    showLoadingOverlay();
-
-    setTimeout(function() {
-        hideLoadingOverlay();
-    }, 750); // Replace 2000 with your actual page load time
-}
-
-// Add an event listener to simulate the page transition
-document.addEventListener('DOMContentLoaded', simulatePageTransition);
-
-    </script>
+</script>
 </body>
 </html>
